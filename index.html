@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batuhan Meral</title>
+<meta name="description" content="Batuhan Meral: full-stack web uygulamaları geliştiren, uygulama güvenliği (AppSec) ve DevSecOps üzerine çalışan Yazılım Mühendisliği son sınıf öğrencisi.">
+<meta name="author" content="Batuhan Meral">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://batuhanmeral.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230a0a0a'/%3E%3Ctext%20x='16'%20y='22'%20font-family='monospace'%20font-size='16'%20font-weight='bold'%20fill='%2338bdf8'%20text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Batuhan Meral | Yazılım Mühendisliği Öğrencisi">
+<meta property="og:description" content="Full-stack web uygulamaları geliştiren, uygulama güvenliği ve DevSecOps üzerine çalışan yazılım mühendisliği öğrencisi.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://batuhanmeral.com/">
+<meta property="og:image" content="https://batuhanmeral.com/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Batuhan Meral, Yazılım Mühendisliği Öğrencisi">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batuhan Meral | Yazılım Mühendisliği Öğrencisi">
+<meta name="twitter:description" content="Full-stack web uygulamaları geliştiren, uygulama güvenliği ve DevSecOps üzerine çalışan yazılım mühendisliği öğrencisi.">
+<meta name="twitter:image" content="https://batuhanmeral.com/assets/images/og-image.png">
+<script src="./assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #38bdf8;
+      --accent-rgb: 56, 189, 248;
+      --accent-soft: #93c9e0;
+      --accent-ink: #04121a;
+      --bg: #0a0a0a;
+      --bg-elev: #111111;
+      --border: #1f1f1f;
+      --text: #ededed;
+      --text-strong: #f5f5f5;
+      --text-dim: #9a9a9a;
+      --text-mut: #8f8f8f;
+      --mono: 'JetBrains Mono', monospace;
+      --maxw: 1140px;
+      --nav-h: 66px;
+      --radius: 9px;
+      --radius-lg: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+    /* layout */
+    .wrap { max-width: var(--maxw); margin: 0 auto; }
+    .section { padding: 120px 24px; scroll-margin-top: calc(var(--nav-h) + 32px); background: var(--bg); }
+    .section--tight { padding: 8px 24px 96px; }
+    #projects { margin-top: 88px; } /* Hakkımda ile Projeler arasında ayrım boşluğu */
+    /* nav'dan Projeler'e gelince sonraki bölüm alttan görünmesin */
+    #projects { box-sizing: border-box; min-height: calc(100vh - var(--nav-h) - 32px); padding-bottom: 140px; }
+    /* nav yüksekliği düşülmüş tam ekran bölüm: nav linkiyle gelince içerik ortalanır */
+    .section--fill { box-sizing: border-box; min-height: calc(100vh - var(--nav-h)); display: flex; align-items: center; scroll-margin-top: var(--nav-h); }
+    .section--fill > .wrap, .section--fill > .contact-inner { width: 100%; }
+
+    /* typography */
+    .h2 { margin: 0; font-size: clamp(32px, 4.5vw, 44px); font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); }
+    .h2--about { font-size: clamp(30px, 4vw, 40px); line-height: 1.1; }
+    .h2--contact { font-size: clamp(34px, 5vw, 50px); letter-spacing: -0.025em; }
+    .lead { margin: 0; font-size: 16px; color: var(--text-mut); max-width: 540px; line-height: 1.6; }
+    .lead--contact { font-size: 17px; line-height: 1.7; color: var(--text-dim); max-width: 520px; }
+    .prose { margin: 0; font-size: 16px; line-height: 1.75; color: #a3a3a3; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; animation: rise .8s ease both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    .section-head__text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left; }
+
+    /* buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 600; padding: 14px 32px; border-radius: var(--radius); border: 1px solid var(--accent); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .4s cubic-bezier(.23,1,.32,1), background .25s ease, color .25s ease; }
+    .btn--sm { padding: 12px 24px; }
+    /* Accent outlines fill with the selected color on hover. */
+    .btn--solid, .btn--outline { background: transparent; color: var(--accent); }
+    .btn--solid:hover, .btn--outline:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+
+    .icon-btn { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 12px; color: var(--accent); background: transparent; text-decoration: none; transition: all .25s ease; }
+    .icon-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+
+    /* navbar */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(10,10,10,.78); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav__inner { position: relative; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav__links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; }
+    .nav-link { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: #b8b8b8; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color .2s ease; }
+    .nav__icon { width: 17px; height: 17px; flex-shrink: 0; }
+    .nav__separator { width: 1px; height: 16px; flex-shrink: 0; background: #353535; }
+    .nav-link:hover { color: var(--accent); }
+    .nav__actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+    @media (max-width: 1100px) {
+      :root { --nav-h: 112px; }
+      .nav__inner { padding: 0 16px; gap: 10px; flex-direction: column; justify-content: center; }
+      .nav__links { position: static; transform: none; gap: 12px; }
+      .nav-link { font-size: 12px; letter-spacing: .5px; }
+      .nav__actions { margin-left: 0; }
+    }
+    @media (max-width: 560px) {
+      :root { --nav-h: 128px; }
+      .nav__links { order: 2; width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px 8px; }
+      .nav-link { font-size: 11px; letter-spacing: 0; gap: 5px; }
+      .nav__icon { width: 14px; height: 14px; }
+      .nav__actions { order: 1; margin: 0 auto; }
+    }
+    .lang-switch { display: inline-flex; align-items: center; justify-content: center; width: 48px; min-height: 40px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 0; background: transparent; color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-switch:hover { border-color: var(--accent); }
+    .lang-switch:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    /* hero */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg); }
+    .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hero__glow { position: absolute; inset: 0; background: radial-gradient(700px 420px at 50% 42%, rgba(var(--accent-rgb),.09), transparent 70%); pointer-events: none; }
+    .hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: 120px 24px 80px; animation: rise .9s ease both; }
+    .hero__title { margin: 0; font-size: clamp(54px, 9vw, 104px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.02; color: var(--text-strong); }
+    .hero__typed { font-family: var(--mono); font-size: clamp(15px, 2.2vw, 19px); color: var(--accent-soft); min-height: 30px; display: flex; align-items: center; gap: 2px; }
+    .hero__cta { display: flex; gap: 16px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+    .caret { color: var(--accent); animation: blink 1s step-end infinite; }
+
+    /* about */
+    #about { scroll-margin-top: calc(var(--nav-h) - 64px); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; animation: rise .8s ease both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+    .about-text { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    @media (max-width: 760px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* education */
+    .education { min-width: 0; padding-top: 10px; }
+    .education__title { margin: 0 0 28px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-strong); }
+    .education__list { display: flex; flex-direction: column; gap: 28px; margin: 0; padding: 0; list-style: none; }
+    .education__item { border-left: 2px solid var(--accent); padding-left: 20px; }
+    .education__school { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+    .education__degree { margin: 0 0 10px; color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+    .education__dates { font-family: var(--mono); font-size: 12px; color: var(--text-mut); }
+
+    /* tech stack */
+    .tech-stack { margin-top: 64px; }
+    .tech-stack__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px; margin: 0; }
+    .tech-stack__group { min-width: 0; grid-column: span 2; }
+    .tech-stack__group:nth-child(n+4) { grid-column: span 3; } /* last row: two groups share the width */
+    .tech-stack__group dt { margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--text-dim); }
+    .tech-stack__group dd { margin: 0; }
+    .tech-stack__items { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 0; padding: 0; list-style: none; }
+    .tech-stack__item { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; line-height: 1.6; color: var(--text); }
+    .tech-stack__icon { display: block; width: 20px; height: 20px; flex-shrink: 0; background-color: var(--icon-color, #fff); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+    @media (max-width: 900px) { .tech-stack__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tech-stack__group, .tech-stack__group:nth-child(n+4) { grid-column: auto; } }
+    @media (max-width: 560px) { .tech-stack__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+    /* cards */
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 36px; }
+    @media (min-width: 600px) { .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 880px) { .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* stagger: kartlar görünüme girerken sırayla yükselir */
+    .grid > .card { animation: rise .9s ease both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .grid > .card:nth-child(2) { animation-range: entry 10% entry 45%; }
+    .grid > .card:nth-child(3) { animation-range: entry 20% entry 55%; }
+    .card { display: flex; flex-direction: column; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: all .3s ease; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(var(--accent-rgb),.5); }
+    .card__thumb { aspect-ratio: 16 / 10; background: repeating-linear-gradient(45deg, #141414 0, #141414 12px, #0f0f0f 12px, #0f0f0f 24px); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #1c1c1c; }
+    .card__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .card__body { display: flex; flex-direction: column; gap: 12px; padding: 24px; flex: 1; }
+    .card__title { margin: 0; font-size: 20px; font-weight: 700; color: #f0f0f0; letter-spacing: -0.01em; }
+    .card__desc { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--text-dim); flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(var(--accent-rgb),.08); border: 1px solid rgba(var(--accent-rgb),.2); border-radius: 999px; padding: 3px 10px; }
+    .card-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--accent); text-decoration: none; margin-top: 6px; transition: all .25s ease; }
+    .card-link:hover { transform: translateX(5px); }
+    .card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 6px; }
+    .card-links .card-link { margin-top: 0; }
+    .card-link--live { color: var(--text); }
+    .card-link--live:hover { color: var(--accent); }
+
+    /* contact */
+    .section--contact { padding: 150px 24px; position: relative; overflow: hidden; }
+    .section--contact::before { content: ''; position: absolute; inset: 0; background: radial-gradient(640px 400px at 50% 42%, rgba(var(--accent-rgb),.10), transparent 70%); pointer-events: none; animation: glow-breathe 7s ease-in-out infinite; }
+    @keyframes glow-breathe { 0%, 100% { opacity: .65; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .section--contact::before { animation: none; } }
+    .contact-inner { position: relative; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; animation: rise .8s ease both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .contact-actions { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+    .contact-actions .btn { min-width: 200px; box-sizing: border-box; }
+    .contact-email { font-family: var(--mono); font-size: 13px; color: #5a5a5a; margin-top: 10px; text-decoration: none; transition: color .2s ease; }
+    .contact-email:hover { color: var(--accent); }
+
+    /* footer */
+    .footer { background: var(--bg); padding: 28px 24px; text-align: center; }
+    .footer span { font-family: var(--mono); font-size: 13px; color: #6a6a6a; letter-spacing: 0.5px; }
+  </style>
+</helmet>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <div class="nav__links">
+      <!-- Lucide icons: https://lucide.dev; license: licenses/lucide.txt. -->
+      <a href="#hero" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" class="nav__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>{{ t.navHome }}</span></a>
+      <span class="nav__separator" aria-hidden="true"></span>
+      <a href="#about" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" class="nav__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>{{ t.navAbout }}</span></a>
+      <span class="nav__separator" aria-hidden="true"></span>
+      <a href="#projects" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" class="nav__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span>{{ t.navProjects }}</span></a>
+      <span class="nav__separator" aria-hidden="true"></span>
+      <a href="#contact" class="nav-link"><svg xmlns="http://www.w3.org/2000/svg" class="nav__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>{{ t.navContact }}</span></a>
+    </div>
+    <div class="nav__actions">
+      <button type="button" onClick="{{ toggleLang }}" class="lang-switch" aria-label="{{ t.langToggleLabel }}" title="{{ t.langToggleLabel }}">
+        {{ langLabel }}
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="hero" data-screen-label="Hero" class="hero">
+  <canvas ref="{{ canvasRef }}" class="hero__canvas"></canvas>
+  <div class="hero__glow"></div>
+  <div class="hero__inner">
+    <h1 class="hero__title">Batuhan Meral</h1>
+    <div class="hero__typed"><span style="color: #5a6a72;">&gt;_</span>&nbsp;<span>{{ typedLine }}</span><span class="caret">▌</span></div>
+    <div class="hero__cta">
+      <a href="#projects" class="btn btn--solid">{{ t.ctaPrimary }}</a>
+      <a href="#contact" class="btn btn--outline">{{ t.ctaSecondary }}</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" data-screen-label="Hakkımda" class="section section--fill">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="h2 h2--about">{{ t.aboutTitle }}</h2>
+        <p class="prose">{{ t.aboutText }}</p>
+      </div>
+      <section class="education" aria-labelledby="education-title">
+        <h3 id="education-title" class="education__title">{{ t.educationTitle }}</h3>
+        <ul class="education__list">
+          <li class="education__item">
+            <h4 class="education__school">{{ t.topkapiSchool }}</h4>
+            <p class="education__degree">{{ t.topkapiDegree }}</p>
+            <span class="education__dates">2023 – 2027</span>
+          </li>
+          <li class="education__item">
+            <h4 class="education__school">{{ t.anadoluSchool }}</h4>
+            <p class="education__degree">{{ t.anadoluDegree }}</p>
+            <span class="education__dates">2025 – 2029</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <section class="tech-stack" aria-label="Tech Stack">
+      <dl class="tech-stack__grid">
+        <div class="tech-stack__group">
+          <dt>{{ t.stackLanguages }}</dt>
+          <dd>
+            <ul class="tech-stack__items">
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg'); --icon-color: #3776AB;" aria-hidden="true"></span><span>Python</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg'); --icon-color: #3178C6;" aria-hidden="true"></span><span>TypeScript</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg'); --icon-color: #F7DF1E;" aria-hidden="true"></span><span>JavaScript</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openjdk.svg'); --icon-color: #ED8B00;" aria-hidden="true"></span><span>Java</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@10.4.0/icons/csharp.svg'); --icon-color: #6240D8;" aria-hidden="true"></span><span>C#</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cplusplus.svg'); --icon-color: #0D61A1;" aria-hidden="true"></span><span>C++</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="tech-stack__group">
+          <dt>{{ t.stackFrameworks }}</dt>
+          <dd>
+            <ul class="tech-stack__items">
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/django.svg'); --icon-color: #44B78B;" aria-hidden="true"></span><span>Django</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg'); --icon-color: #009688;" aria-hidden="true"></span><span>FastAPI</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nodedotjs.svg'); --icon-color: #5FA04E;" aria-hidden="true"></span><span>Node.js</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/express.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Express</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg'); --icon-color: #61DAFB;" aria-hidden="true"></span><span>React</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nextdotjs.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Next.js</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="tech-stack__group">
+          <dt>{{ t.stackDatabases }}</dt>
+          <dd>
+            <ul class="tech-stack__items">
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/postgresql.svg'); --icon-color: #4169E1;" aria-hidden="true"></span><span>PostgreSQL</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mysql.svg'); --icon-color: #4479A1;" aria-hidden="true"></span><span>MySQL</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mongodb.svg'); --icon-color: #47A248;" aria-hidden="true"></span><span>MongoDB</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/redis.svg'); --icon-color: #FF4438;" aria-hidden="true"></span><span>Redis</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="tech-stack__group">
+          <dt>{{ t.stackDevOps }}</dt>
+          <dd>
+            <ul class="tech-stack__items">
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/linux.svg'); --icon-color: #FCC624;" aria-hidden="true"></span><span>Linux</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/git.svg'); --icon-color: #F05032;" aria-hidden="true"></span><span>Git</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/githubactions.svg'); --icon-color: #2088FF;" aria-hidden="true"></span><span>GitHub Actions</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/jenkins.svg'); --icon-color: #D24939;" aria-hidden="true"></span><span>Jenkins</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/docker.svg'); --icon-color: #2496ED;" aria-hidden="true"></span><span>Docker</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/kubernetes.svg'); --icon-color: #326CE5;" aria-hidden="true"></span><span>Kubernetes</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/amazonwebservices.svg'); --icon-color: #FF9900;" aria-hidden="true"></span><span>AWS</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/terraform.svg'); --icon-color: #844FBA;" aria-hidden="true"></span><span>Terraform</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="tech-stack__group">
+          <dt>{{ t.stackSecurity }}</dt>
+          <dd>
+            <ul class="tech-stack__items">
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/owasp.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>OWASP Top 10</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/burpsuite.svg'); --icon-color: #FF6633;" aria-hidden="true"></span><span>Burp Suite</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zap.svg'); --icon-color: #1A65A8;" aria-hidden="true"></span><span>OWASP ZAP</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/semgrep.svg'); --icon-color: #00BFA5;" aria-hidden="true"></span><span>Semgrep</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/trivy.svg'); --icon-color: #5243E3;" aria-hidden="true"></span><span>Trivy</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/nmap.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Nmap</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/metasploit.svg'); --icon-color: #2596CD;" aria-hidden="true"></span><span>Metasploit</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wireshark.svg'); --icon-color: #1679A7;" aria-hidden="true"></span><span>Wireshark</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fortinet.svg'); --icon-color: #EE3124;" aria-hidden="true"></span><span>FortiGate</span></li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" data-screen-label="Projeler" class="section section--tight">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="h2">{{ t.projectsTitle }}</h2>
+      </div>
+      <a href="https://github.com/batuhanmeral" target="_blank" rel="noopener" class="btn btn--outline btn--sm">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.38 2.9-.39.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+        <span>{{ t.moreProjects }}</span><span>→</span>
+      </a>
+    </div>
+    <div class="grid grid--3">
+      <sc-for list="{{ projects }}" as="project" hint-placeholder-count="6">
+        <div class="card">
+          <div class="card__thumb"><img class="card__img" src="{{ project.image }}" alt="{{ project.alt }}" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="tags">
+              <sc-for list="{{ project.tags }}" as="tag" hint-placeholder-count="2">
+                <span class="tag">{{ tag }}</span>
+              </sc-for>
+            </div>
+            <h3 class="card__title">{{ project.title }}</h3>
+            <p class="card__desc">{{ project.desc }}</p>
+            <div class="card-links">
+              <a href="{{ project.link }}" target="_blank" rel="noopener" class="card-link"><span>{{ t.linkProject }}</span><span>→</span></a>
+              <sc-if value="{{ project.live }}">
+                <a href="{{ project.live }}" target="_blank" rel="noopener" class="card-link card-link--live"><span>{{ t.linkLive }}</span><span>↗</span></a>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" data-screen-label="İletişim" class="section section--contact section--fill">
+  <div class="contact-inner">
+    <h2 class="h2 h2--contact">{{ t.contactTitle }}</h2>
+    <p class="lead lead--contact">{{ t.contactDesc }}</p>
+    <div class="contact-actions">
+      <a href="mailto:batuhanmeral55@outlook.com" class="btn btn--solid">{{ t.contactBtn }}</a>
+      <a href="{{ t.cvFile }}" download class="btn btn--outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>{{ t.cvBtn }}</span>
+      </a>
+      <a href="https://linkedin.com/in/batuhanmeral" target="_blank" rel="noopener" aria-label="LinkedIn" class="icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45z"></path></svg>
+      </a>
+      <a href="https://github.com/batuhanmeral" target="_blank" rel="noopener" aria-label="GitHub" class="icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.91-.38 2.9-.39.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+      </a>
+    </div>
+    <a href="mailto:batuhanmeral55@outlook.com" class="contact-email">batuhanmeral55@outlook.com</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer data-screen-label="Footer" class="footer">
+  <span>{{ t.footerRights }}</span>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: 'tr', typedLine: '' };
+
+  componentDidMount() {
+    this._alive = true;
+    this._phraseIdx = 0;
+    this._charIdx = 0;
+    this._deleting = false;
+    this._t = setTimeout(this._tick, 600);
+    this._initCanvas();
+  }
+
+  componentWillUnmount() {
+    this._alive = false;
+    clearTimeout(this._t);
+    cancelAnimationFrame(this._raf);
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+  }
+
+  _phrases() {
+    return this.state.lang === 'tr'
+      ? ['Full-stack web uygulamaları geliştiriyorum.', 'Uygulama güvenliği ve DevSecOps üzerine çalışıyorum.', 'Öğrendiklerimi projelerimde uyguluyorum.']
+      : ['I build full-stack web applications.', 'I work on application security and DevSecOps.', 'I apply what I learn in my projects.'];
+  }
+
+  _tick = () => {
+    if (!this._alive) return;
+    const phrases = this._phrases();
+    const p = phrases[this._phraseIdx % phrases.length];
+    let delay;
+    if (!this._deleting) {
+      this._charIdx++;
+      if (this._charIdx >= p.length) { this._charIdx = p.length; this._deleting = true; delay = 2400; }
+      else delay = 50 + Math.random() * 45;
+    } else {
+      this._charIdx--;
+      if (this._charIdx <= 0) { this._charIdx = 0; this._deleting = false; this._phraseIdx++; delay = 500; }
+      else delay = 26;
+    }
+    this.setState({ typedLine: p.slice(0, this._charIdx) });
+    this._t = setTimeout(this._tick, delay);
+  };
+
+  _setLang(lang) {
+    if (lang === this.state.lang) return;
+    clearTimeout(this._t);
+    this._phraseIdx = 0;
+    this._charIdx = 0;
+    this._deleting = false;
+    document.documentElement.lang = lang;
+    this.setState({ lang, typedLine: '' });
+    this._t = setTimeout(this._tick, 350);
+  }
+
+  _canvasRef = (el) => { this._canvas = el; };
+
+  _initCanvas() {
+    const cv = this._canvas;
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const fit = () => { cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; };
+    fit();
+    this._onResize = fit;
+    window.addEventListener('resize', fit);
+    const N = Math.max(40, Math.min(90, Math.floor(cv.width / 18)));
+    const pts = Array.from({ length: N }, () => ({
+      x: Math.random() * cv.width,
+      y: Math.random() * cv.height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35
+    }));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loop = () => {
+      if (!this._alive) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > cv.width) p.vx *= -1;
+        if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56,189,248,0.5)';
+        ctx.fill();
+      }
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const a = pts[i], b = pts[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 130) {
+            ctx.strokeStyle = 'rgba(56,189,248,' + (0.15 * (1 - d / 130)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      if (!still) this._raf = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  _text() {
+    return {
+      tr: {
+        navHome: 'Ana Sayfa', navAbout: 'Hakkımda', navProjects: 'Projeler', navContact: 'İletişim',
+        ctaPrimary: 'Projelerimi Gör', ctaSecondary: 'İletişime Geç',
+        aboutTitle: 'Merhaba, ben Batuhan.',
+        langToggleLabel: 'Switch to English',
+        educationTitle: 'Eğitim',
+        topkapiSchool: 'İstanbul Topkapı Üniversitesi', topkapiDegree: 'Yazılım Mühendisliği · Lisans',
+        anadoluSchool: 'Anadolu Üniversitesi', anadoluDegree: 'Yönetim Bilişim Sistemleri · Lisans (Açıköğretim)',
+        stackLanguages: 'Programlama Dilleri', stackFrameworks: 'Frameworkler', stackDatabases: 'Veritabanları', stackDevOps: 'DevOps', stackSecurity: 'Siber Güvenlik',
+        aboutText: 'Yazılım Mühendisliği son sınıf öğrencisiyim. Full-stack web uygulamaları geliştiriyor, uygulama güvenliği (AppSec) ve DevSecOps alanlarına odaklanıyorum. Projelerimde CI/CD süreçlerine SAST, DAST ve secret scanning gibi güvenlik taramaları entegre ediyorum. Web güvenliği bilgimi PortSwigger Web Security Academy laboratuvarlarıyla geliştiriyorum. Bitirme projem kapsamında API güvenliği üzerine çalışıyorum. Yeni teknolojiler öğrenmekten ve öğrendiklerimi projelerimde uygulamaktan keyif alıyorum. Açık kaynak projelere katkı veriyorum. Staj ve iş fırsatlarına açığım.',
+        projectsTitle: 'Öne Çıkan Projeler',
+        contactTitle: 'Birlikte çalışalım.',
+        contactDesc: 'Staj, iş ve iş birliği fırsatları ya da sadece merhaba demek için bana her zaman ulaşabilirsiniz.',
+        contactBtn: 'E-posta Gönder',
+        cvBtn: "CV'yi İndir", cvFile: './assets/cv/Batuhan_Meral_CV.pdf',
+        linkProject: 'PROJEYİ İNCELE', linkLive: 'CANLI DEMO',
+        moreProjects: 'Daha fazlası için GitHub',
+        footerRights: '© 2026 Batuhan Meral | Yazılım Mühendisliği Öğrencisi',
+        projects: [
+          { title: "Cinephiles", image: "./assets/images/projects/cinephiles.webp", alt: "Cinephiles ekran görüntüsü", desc: "TMDB entegrasyonlu film ve dizi inceleme platformu. Puanlama, spoiler korumalı incelemeler, listeler, takip ve bildirimler sunar; moderasyon paneli içerir.", tags: ["React", "Express", "PostgreSQL"], link: "https://github.com/batuhanmeral/movie-tv-review" },
+          { title: "Nexus", image: "./assets/images/projects/nexus.webp", alt: "Nexus ekran görüntüsü", desc: "Topluluk tabanlı forum platformu. İç içe yorumlar, oylama ve karma, özel mesajlar ve canlı bildirimler sunar. Her topluluğu kendi moderatörleri yönetir.", tags: ["Django", "React", "PostgreSQL"], link: "https://github.com/batuhanmeral/community-forum" },
+          { title: "Dispatch", image: "./assets/images/projects/dispatch.webp", alt: "Dispatch ekran görüntüsü", desc: "Kurum içi help-desk platformu. Talepleri en az yüklü temsilciye otomatik atar, mesai saatlerine göre SLA takibi yapar ve rol bazlı erişim uygular.", tags: ["Python", "Django", "PostgreSQL"], link: "https://github.com/batuhanmeral/helpdesk" },
+          { title: "Algoritmalar", image: "./assets/images/projects/algoritmalar.webp", alt: "Algoritmalar ekran görüntüsü", desc: "Veri yapılarını ve algoritmaları adım adım görselleştiren öğrenme platformu. 10 kategoride 58 algoritmayı, ilgili C kodu satırını vurgulayarak gösterir.", tags: ["TypeScript", "Next.js", "React"], link: "https://github.com/batuhanmeral/dsa-visualizer", live: "https://algoritmalar.com" },
+          { title: "Scheduling Simulator", image: "./assets/images/projects/scheduling-simulator.webp", alt: "Scheduling Simulator ekran görüntüsü", desc: "CPU zamanlama algoritmaları için etkileşimli simülatör. 10 algoritmayı Gantt şemaları ve performans metrikleriyle karşılaştırır.", tags: ["TypeScript", "Next.js", "React"], link: "https://github.com/batuhanmeral/scheduling-algorithm", live: "https://scheduling-algorithm-batuhanmeral.vercel.app" },
+          { title: "Pokedex", image: "./assets/images/projects/pokedex.webp", alt: "Pokedex ekran görüntüsü", desc: "Tüm Pokémon'ları tek arayüzde toplayan ansiklopedi. Tür ve nesil filtreleri, tip avantajı hesaplama, karşılaştırma ve takım oluşturma araçları sunar.", tags: ["TypeScript", "Next.js", "React"], link: "https://github.com/batuhanmeral/pokedex", live: "https://pokedex-batuhanmeral.vercel.app/tr" }
+        ]
+      },
+      en: {
+        navHome: 'Home', navAbout: 'About', navProjects: 'Projects', navContact: 'Contact',
+        ctaPrimary: 'View My Work', ctaSecondary: 'Get In Touch',
+        aboutTitle: "Hi, I'm Batuhan.",
+        langToggleLabel: 'Türkçeye geç',
+        educationTitle: 'Education',
+        topkapiSchool: 'Istanbul Topkapi University', topkapiDegree: 'Software Engineering · Bachelor’s degree',
+        anadoluSchool: 'Anadolu University', anadoluDegree: 'Management Information Systems · Bachelor’s degree (Open Education)',
+        stackLanguages: 'Programming Languages', stackFrameworks: 'Frameworks', stackDatabases: 'Databases', stackDevOps: 'DevOps', stackSecurity: 'Cybersecurity',
+        aboutText: "I'm a final-year Software Engineering student. I build full-stack web applications and focus on application security (AppSec) and DevSecOps. In my projects, I integrate security scans such as SAST, DAST and secret scanning into CI/CD pipelines. I'm building my web security skills through PortSwigger Web Security Academy labs. For my graduation project, I'm working on API security. I enjoy learning new technologies and applying what I learn in my projects. I contribute to open source projects. I'm open to internship and job opportunities.",
+        projectsTitle: 'Featured Projects',
+        contactTitle: "Let's work together.",
+        contactDesc: 'Reach out anytime about internships, jobs, collaborations, or just to say hello.',
+        contactBtn: 'Send Email',
+        cvBtn: 'Download CV', cvFile: './assets/cv/Batuhan_Meral_CV_EN.pdf',
+        linkProject: 'VIEW PROJECT', linkLive: 'LIVE DEMO',
+        moreProjects: 'More on GitHub',
+        footerRights: '© 2026 Batuhan Meral | Software Engineering Student',
+        projects: [
+          { title: "Cinephiles", image: "./assets/images/projects/cinephiles.webp", alt: "Cinephiles screenshot", desc: "Movie and TV review platform built on TMDB. It offers ratings, spoiler-protected reviews, lists, follows and notifications, plus a moderation panel.", tags: ["React", "Express", "PostgreSQL"], link: "https://github.com/batuhanmeral/movie-tv-review" },
+          { title: "Nexus", image: "./assets/images/projects/nexus.webp", alt: "Nexus screenshot", desc: "Community forum with posts, threaded comments, voting and karma, private messages and live notifications. Each community is run by its own moderators.", tags: ["Django", "React", "PostgreSQL"], link: "https://github.com/batuhanmeral/community-forum" },
+          { title: "Dispatch", image: "./assets/images/projects/dispatch.webp", alt: "Dispatch screenshot", desc: "Internal help-desk platform. It auto-assigns tickets to the least-loaded agent, tracks SLAs in business hours and enforces role-based access.", tags: ["Python", "Django", "PostgreSQL"], link: "https://github.com/batuhanmeral/helpdesk" },
+          { title: "Algoritmalar", image: "./assets/images/projects/algoritmalar.webp", alt: "Algoritmalar screenshot", desc: "Learning platform that visualizes data structures and algorithms step by step. It covers 58 algorithms in 10 categories and highlights the matching C code line.", tags: ["TypeScript", "Next.js", "React"], link: "https://github.com/batuhanmeral/dsa-visualizer", live: "https://algoritmalar.com" },
+          { title: "Scheduling Simulator", image: "./assets/images/projects/scheduling-simulator.webp", alt: "Scheduling Simulator screenshot", desc: "Interactive simulator for CPU scheduling algorithms. It compares 10 algorithms with Gantt charts and performance metrics.", tags: ["TypeScript", "Next.js", "React"], link: "https://github.com/batuhanmeral/scheduling-algorithm", live: "https://scheduling-algorithm-batuhanmeral.vercel.app" },
+          { title: "Pokedex", image: "./assets/images/projects/pokedex.webp", alt: "Pokedex screenshot", desc: "Encyclopedia of every Pokémon with type and generation filters, type matchups, side-by-side comparison and a team builder.", tags: ["TypeScript", "Next.js", "React"], link: "https://github.com/batuhanmeral/pokedex", live: "https://pokedex-batuhanmeral.vercel.app/en" }
+        ]
+      }
+    };
+  }
+
+  renderVals() {
+    const lang = this.state.lang;
+    const t = this._text()[lang];
+    return {
+      t,
+      projects: t.projects,
+      typedLine: this.state.typedLine,
+      langLabel: lang === 'tr' ? 'TR' : 'EN',
+      toggleLang: () => this._setLang(this.state.lang === 'tr' ? 'en' : 'tr'),
+      canvasRef: this._canvasRef
+    };
+  }
+}
+</script>
+</body>
+</html>
