@@ -410,6 +410,16 @@ class Component extends DCLogic {
     this._t = setTimeout(this._tick, 600);
     this._initCanvas();
     this._initReveal();
+    this._scrollToHash();
+  }
+
+  // The page renders after the browser has already tried to jump to the URL
+  // fragment, so jump again once the sections exist.
+  _scrollToHash() {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const el = id && document.getElementById(id);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' }));
   }
 
   _initReveal() {
