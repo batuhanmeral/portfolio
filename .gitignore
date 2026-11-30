@@ -1,0 +1,6 @@
+.vercel
+TODO.md
+.docs/
+.env
+.env.*
+!.env.example
