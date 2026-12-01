@@ -62,7 +62,7 @@
     .js-reveal [data-reveal]:not(.is-revealed) { opacity: 0; }
     .js-reveal [data-reveal].is-revealed { animation: reveal .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0s) both; }
     .education[data-reveal], .tech-stack__group:nth-child(2), .tech-stack__group:nth-child(5), .grid > .card:nth-child(3n+2) { --reveal-delay: .12s; }
-    .tech-stack__group:nth-child(3), .grid > .card:nth-child(3n) { --reveal-delay: .24s; }
+    .tech-stack__group:nth-child(3), .tech-stack__group:nth-child(6), .grid > .card:nth-child(3n) { --reveal-delay: .24s; }
 
     /* layout */
     .wrap { max-width: var(--maxw); margin: 0 auto; }
@@ -152,13 +152,12 @@
     .tech-stack { margin-top: 64px; }
     .tech-stack__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 32px; margin: 0; }
     .tech-stack__group { min-width: 0; grid-column: span 2; }
-    .tech-stack__group:nth-child(n+4) { grid-column: span 3; } /* last row: two groups share the width */
     .tech-stack__group dt { margin-bottom: 12px; font-size: 14px; font-weight: 700; color: var(--text-dim); }
     .tech-stack__group dd { margin: 0; }
     .tech-stack__items { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 0; padding: 0; list-style: none; }
     .tech-stack__item { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; line-height: 1.6; color: var(--text); }
     .tech-stack__icon { display: block; width: 20px; height: 20px; flex-shrink: 0; background-color: var(--icon-color, #fff); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-    @media (max-width: 900px) { .tech-stack__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tech-stack__group, .tech-stack__group:nth-child(n+4) { grid-column: auto; } }
+    @media (max-width: 900px) { .tech-stack__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tech-stack__group { grid-column: auto; } }
     @media (max-width: 560px) { .tech-stack__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
     /* cards */
@@ -272,6 +271,7 @@
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openjdk.svg'); --icon-color: #ED8B00;" aria-hidden="true"></span><span>Java</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@10.4.0/icons/csharp.svg'); --icon-color: #6240D8;" aria-hidden="true"></span><span>C#</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cplusplus.svg'); --icon-color: #0D61A1;" aria-hidden="true"></span><span>C++</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gnubash.svg'); --icon-color: #4EAA25;" aria-hidden="true"></span><span>Bash</span></li>
             </ul>
           </dd>
         </div>
@@ -283,6 +283,7 @@
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fastapi.svg'); --icon-color: #009688;" aria-hidden="true"></span><span>FastAPI</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nodedotjs.svg'); --icon-color: #5FA04E;" aria-hidden="true"></span><span>Node.js</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/express.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Express</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/springboot.svg'); --icon-color: #6DB33F;" aria-hidden="true"></span><span>Spring Boot</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/react.svg'); --icon-color: #61DAFB;" aria-hidden="true"></span><span>React</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nextdotjs.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Next.js</span></li>
             </ul>
@@ -309,24 +310,39 @@
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/jenkins.svg'); --icon-color: #D24939;" aria-hidden="true"></span><span>Jenkins</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/docker.svg'); --icon-color: #2496ED;" aria-hidden="true"></span><span>Docker</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/kubernetes.svg'); --icon-color: #326CE5;" aria-hidden="true"></span><span>Kubernetes</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nginx.svg'); --icon-color: #009639;" aria-hidden="true"></span><span>Nginx</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/amazonwebservices.svg'); --icon-color: #FF9900;" aria-hidden="true"></span><span>AWS</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/terraform.svg'); --icon-color: #844FBA;" aria-hidden="true"></span><span>Terraform</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/prometheus.svg'); --icon-color: #E6522C;" aria-hidden="true"></span><span>Prometheus</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/grafana.svg'); --icon-color: #F46800;" aria-hidden="true"></span><span>Grafana</span></li>
             </ul>
           </dd>
         </div>
         <div class="tech-stack__group" data-reveal>
-          <dt>{{ t.stackSecurity }}</dt>
+          <dt>{{ t.stackAppSec }}</dt>
           <dd>
             <ul class="tech-stack__items">
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/owasp.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>OWASP Top 10</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/burpsuite.svg'); --icon-color: #FF6633;" aria-hidden="true"></span><span>Burp Suite</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zap.svg'); --icon-color: #1A65A8;" aria-hidden="true"></span><span>OWASP ZAP</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/semgrep.svg'); --icon-color: #00BFA5;" aria-hidden="true"></span><span>Semgrep</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/sonarqube.svg'); --icon-color: #4E9BCD;" aria-hidden="true"></span><span>SonarQube</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/trivy.svg'); --icon-color: #5243E3;" aria-hidden="true"></span><span>Trivy</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/gitleaks.svg'); --icon-color: #E5484D;" aria-hidden="true"></span><span>gitleaks</span></li>
+            </ul>
+          </dd>
+        </div>
+        <div class="tech-stack__group" data-reveal>
+          <dt>{{ t.stackNetSec }}</dt>
+          <dd>
+            <ul class="tech-stack__items">
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/nmap.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Nmap</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/nessus.svg'); --icon-color: #00A6D6;" aria-hidden="true"></span><span>Nessus</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/metasploit.svg'); --icon-color: #2596CD;" aria-hidden="true"></span><span>Metasploit</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wireshark.svg'); --icon-color: #1679A7;" aria-hidden="true"></span><span>Wireshark</span></li>
               <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/fortinet.svg'); --icon-color: #EE3124;" aria-hidden="true"></span><span>FortiGate</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('./assets/icons/suricata.svg'); --icon-color: #EF8D21;" aria-hidden="true"></span><span>Suricata</span></li>
+              <li class="tech-stack__item"><span class="tech-stack__icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/splunk.svg'); --icon-color: #FFFFFF;" aria-hidden="true"></span><span>Splunk</span></li>
             </ul>
           </dd>
         </div>
@@ -541,7 +557,7 @@ class Component extends DCLogic {
         educationTitle: 'Eğitim',
         topkapiSchool: 'İstanbul Topkapı Üniversitesi', topkapiDegree: 'Yazılım Mühendisliği · Lisans',
         anadoluSchool: 'Anadolu Üniversitesi', anadoluDegree: 'Yönetim Bilişim Sistemleri · Lisans (Açıköğretim)',
-        stackLanguages: 'Programlama Dilleri', stackFrameworks: 'Frameworkler', stackDatabases: 'Veritabanları', stackDevOps: 'DevOps', stackSecurity: 'Siber Güvenlik',
+        stackLanguages: 'Programlama Dilleri', stackFrameworks: 'Frameworkler', stackDatabases: 'Veritabanları', stackDevOps: 'DevOps', stackAppSec: 'Uygulama Güvenliği', stackNetSec: 'Ağ Güvenliği',
         aboutText: 'Yazılım Mühendisliği son sınıf öğrencisiyim. Full-stack web uygulamaları geliştiriyor, uygulama güvenliği (AppSec) ve DevSecOps alanlarına odaklanıyorum. Projelerimde CI/CD süreçlerine SAST, DAST ve secret scanning gibi güvenlik taramaları entegre ediyorum. Web güvenliği bilgimi PortSwigger Web Security Academy laboratuvarlarıyla geliştiriyorum. Bitirme projem kapsamında API güvenliği üzerine çalışıyorum. Yeni teknolojiler öğrenmekten ve öğrendiklerimi projelerimde uygulamaktan keyif alıyorum. Açık kaynak projelere katkı veriyorum. Staj ve iş fırsatlarına açığım.',
         projectsTitle: 'Öne Çıkan Projeler',
         contactTitle: 'Birlikte çalışalım.',
@@ -568,7 +584,7 @@ class Component extends DCLogic {
         educationTitle: 'Education',
         topkapiSchool: 'Istanbul Topkapi University', topkapiDegree: 'Software Engineering · Bachelor’s degree',
         anadoluSchool: 'Anadolu University', anadoluDegree: 'Management Information Systems · Bachelor’s degree (Open Education)',
-        stackLanguages: 'Programming Languages', stackFrameworks: 'Frameworks', stackDatabases: 'Databases', stackDevOps: 'DevOps', stackSecurity: 'Cybersecurity',
+        stackLanguages: 'Programming Languages', stackFrameworks: 'Frameworks', stackDatabases: 'Databases', stackDevOps: 'DevOps', stackAppSec: 'Application Security', stackNetSec: 'Network Security',
         aboutText: "I'm a final-year Software Engineering student. I build full-stack web applications and focus on application security (AppSec) and DevSecOps. In my projects, I integrate security scans such as SAST, DAST and secret scanning into CI/CD pipelines. I'm building my web security skills through PortSwigger Web Security Academy labs. For my graduation project, I'm working on API security. I enjoy learning new technologies and applying what I learn in my projects. I contribute to open source projects. I'm open to internship and job opportunities.",
         projectsTitle: 'Featured Projects',
         contactTitle: "Let's work together.",
